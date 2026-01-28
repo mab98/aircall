@@ -1,18 +1,18 @@
-"use client";
+'use client'
 
-import { useCallback } from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/app/context/AuthProvider";
+import { useAuth } from '@/context/AuthProvider'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useCallback } from 'react'
 
 export default function Header() {
-  const { user, logout } = useAuth();
-  const router = useRouter();
+  const { user, logout } = useAuth()
+  const router = useRouter()
 
   const handleLogOut = useCallback(() => {
-    logout();
-    router.replace("/login");
-  }, [logout, router]);
+    logout()
+    router.replace('/login')
+  }, [logout, router])
 
   return (
     <header className="sticky top-0 z-20 flex w-full items-center justify-between bg-white px-10 py-6 shadow-sm">
@@ -33,5 +33,5 @@ export default function Header() {
         </button>
       )}
     </header>
-  );
+  )
 }

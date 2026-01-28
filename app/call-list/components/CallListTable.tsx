@@ -1,7 +1,6 @@
-"use client";
+'use client'
 
-import { useCallback, useMemo } from "react";
-import type { Call } from "@/lib/api";
+import type { Call } from '@/service/api'
 import {
   Paper,
   Skeleton,
@@ -11,35 +10,36 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-} from "@mui/material";
-import type { ColumnDef } from "./types";
+} from '@mui/material'
+import { useCallback, useMemo } from 'react'
+import type { ColumnDef } from '../types'
 
 type CallListTableProps = {
-  columns: ColumnDef[];
-  calls: Call[];
-  isLoading: boolean;
-  placeholderRowCount: number;
-  emptyMessage?: string;
-};
+  columns: ColumnDef[]
+  calls: Call[]
+  isLoading: boolean
+  placeholderRowCount: number
+  emptyMessage?: string
+}
 
-const placeholderRowHeight = 48;
+const placeholderRowHeight = 48
 
 export function CallListTable({
   columns,
   calls,
   isLoading,
   placeholderRowCount,
-  emptyMessage = "No calls available yet.",
+  emptyMessage = 'No calls available yet.',
 }: CallListTableProps) {
   const placeholderRows = useMemo(
     () => Array.from({ length: placeholderRowCount }, (_, idx) => idx),
     [placeholderRowCount],
-  );
+  )
 
   const renderColumnCell = useCallback((call: Call, column: ColumnDef) => {
-    const value = column.key ? call[column.key] : undefined;
-    return column.render ? column.render(call) : String(value ?? "");
-  }, []);
+    const value = column.key ? call[column.key] : undefined
+    return column.render ? column.render(call) : String(value ?? '')
+  }, [])
 
   return (
     <TableContainer
@@ -97,5 +97,5 @@ export function CallListTable({
         </TableBody>
       </Table>
     </TableContainer>
-  );
+  )
 }

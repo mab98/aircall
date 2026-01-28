@@ -1,77 +1,77 @@
-"use client";
+'use client'
 
-import { FormEvent, useCallback, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/app/context/AuthProvider";
+import { useAuth } from '@/context/AuthProvider'
+import { useRouter } from 'next/navigation'
+import { FormEvent, useCallback, useMemo, useState } from 'react'
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const EMAIL_ERROR = "Provide a valid email address.";
-const PASSWORD_ERROR = "Password must be at least 6 characters.";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL_ERROR = 'Provide a valid email address.'
+const PASSWORD_ERROR = 'Password must be at least 6 characters.'
 
-const isEmailValid = (value: string) => EMAIL_REGEX.test(value.trim());
-const isPasswordValid = (value: string) => value.length >= 6;
-const getFieldError = (field: "email" | "password", value: string) =>
-  field === "email"
+const isEmailValid = (value: string) => EMAIL_REGEX.test(value.trim())
+const isPasswordValid = (value: string) => value.length >= 6
+const getFieldError = (field: 'email' | 'password', value: string) =>
+  field === 'email'
     ? isEmailValid(value)
       ? undefined
       : EMAIL_ERROR
     : isPasswordValid(value)
       ? undefined
-      : PASSWORD_ERROR;
+      : PASSWORD_ERROR
 
 export default function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [touched, setTouched] = useState({ email: false, password: false });
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [touched, setTouched] = useState({ email: false, password: false })
   const [fieldErrors, setFieldErrors] = useState<{
-    email?: string;
-    password?: string;
-  }>({});
-  const router = useRouter();
-  const { loginWithCredentials, isLoggingIn, errorMessage } = useAuth();
+    email?: string
+    password?: string
+  }>({})
+  const router = useRouter()
+  const { loginWithCredentials, isLoggingIn, errorMessage } = useAuth()
 
   const handleBlur = useCallback(
-    (field: "email" | "password") => {
-      setTouched((prev) => ({ ...prev, [field]: true }));
-      const value = field === "email" ? email : password;
+    (field: 'email' | 'password') => {
+      setTouched((prev) => ({ ...prev, [field]: true }))
+      const value = field === 'email' ? email : password
       setFieldErrors((prev) => ({
         ...prev,
         [field]: getFieldError(field, value),
-      }));
+      }))
     },
     [email, password],
-  );
+  )
 
   const isFormValid = useMemo(
     () => isEmailValid(email) && isPasswordValid(password),
     [email, password],
-  );
+  )
 
   const handleLogin = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      setTouched({ email: true, password: true });
-      const emailError = getFieldError("email", email);
-      const passwordError = getFieldError("password", password);
+      event.preventDefault()
+      setTouched({ email: true, password: true })
+      const emailError = getFieldError('email', email)
+      const passwordError = getFieldError('password', password)
       setFieldErrors({
         email: emailError,
         password: passwordError,
-      });
+      })
 
       if (emailError || passwordError) {
-        return;
+        return
       }
 
       const success = await loginWithCredentials({
         username: email.trim(),
         password,
-      });
+      })
       if (success) {
-        router.replace("/call-list");
+        router.replace('/call-list')
       }
     },
     [email, password, router, loginWithCredentials],
-  );
+  )
 
   return (
     <div className="flex items-center justify-center w-600 px-4 py-12">
@@ -115,7 +115,7 @@ export default function LoginForm() {
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              onBlur={() => handleBlur("email")}
+              onBlur={() => handleBlur('email')}
               required
               className="w-full border border-slate-300 bg-white px-12 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-300"
               placeholder="Email"
@@ -162,7 +162,7 @@ export default function LoginForm() {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              onBlur={() => handleBlur("password")}
+              onBlur={() => handleBlur('password')}
               required
               className="w-full border border-slate-300 bg-white px-12 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-300"
               placeholder="Password"
@@ -178,7 +178,7 @@ export default function LoginForm() {
           disabled={isLoggingIn || !isFormValid}
           className="bg-[#1977ff] px-6 py-3 my-2 text-sm text-white transition hover:bg-[#1667d6] focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-60 cursor-pointer"
         >
-          {isLoggingIn ? "Logging in…" : "Log in"}
+          {isLoggingIn ? 'Logging in…' : 'Log in'}
         </button>
 
         {errorMessage && (
@@ -186,5 +186,5 @@ export default function LoginForm() {
         )}
       </form>
     </div>
-  );
+  )
 }

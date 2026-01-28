@@ -1,40 +1,40 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import type { ReactNode } from "react";
-import AuthProvider from "@/app/context/AuthProvider";
-import Header from "@/app/Header";
-import "./globals.css";
+import Header from '@/app/Header'
+import AuthProvider from '@/context/AuthProvider'
+import type { Metadata } from 'next'
+import localFont from 'next/font/local'
+import type { ReactNode } from 'react'
+import './globals.css'
 
 const avenirFont = localFont({
   src: [
     {
-      path: "../public/font/AvenirLTStd-Book.otf",
-      weight: "400",
-      style: "normal",
+      path: '../public/font/AvenirLTStd-Book.otf',
+      weight: '400',
+      style: 'normal',
     },
     {
-      path: "../public/font/AvenirLTStd-Roman.otf",
-      weight: "500",
-      style: "normal",
+      path: '../public/font/AvenirLTStd-Roman.otf',
+      weight: '500',
+      style: 'normal',
     },
     {
-      path: "../public/font/AvenirLTStd-Black.otf",
-      weight: "700",
-      style: "normal",
+      path: '../public/font/AvenirLTStd-Black.otf',
+      weight: '700',
+      style: 'normal',
     },
   ],
-  variable: "--font-avenir",
-  display: "swap",
-});
+  variable: '--font-avenir',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: "Aircall",
-  description: "Monitor and update Aircall calls from the frontend.",
-};
+  title: 'Aircall',
+  description: 'Monitor and update Aircall calls from the frontend.',
+}
 
 type LayoutProps = {
-  children: ReactNode;
-};
+  children: ReactNode
+}
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
@@ -50,5 +50,5 @@ export default function RootLayout({ children }: LayoutProps) {
         </AuthProvider>
       </body>
     </html>
-  );
+  )
 }

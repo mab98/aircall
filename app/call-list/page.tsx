@@ -1,23 +1,23 @@
-"use client";
+'use client'
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import CallList from "@/app/call-list/components/CallList";
-import { useAuth } from "@/app/context/AuthProvider";
+import CallList from '@/app/call-list/components/CallList'
+import { useAuth } from '@/context/AuthProvider'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 export default function CallListPage() {
-  const router = useRouter();
-  const { user } = useAuth();
+  const router = useRouter()
+  const { user } = useAuth()
 
   useEffect(() => {
     if (!user) {
-      router.replace("/login");
+      router.replace('/login')
     }
-  }, [user, router]);
+  }, [user, router])
 
   if (!user) {
-    return null;
+    return null
   }
 
-  return <CallList />;
+  return <CallList />
 }

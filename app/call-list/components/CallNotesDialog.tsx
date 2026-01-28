@@ -1,6 +1,7 @@
-"use client";
+'use client'
 
-import CloseIcon from "@mui/icons-material/Close";
+import type { Call } from '@/service/api'
+import CloseIcon from '@mui/icons-material/Close'
 import {
   Box,
   Dialog,
@@ -11,18 +12,17 @@ import {
   Stack,
   TextField,
   Typography,
-} from "@mui/material";
-import type { Call } from "@/lib/api";
-import { formatDate, formatDuration } from "./helpers";
+} from '@mui/material'
+import { formatDate, formatDuration } from '../helpers'
 
 type CallNotesDialogProps = {
-  open: boolean;
-  call: Call | null;
-  modalNote: string;
-  onModalNoteChange: (value: string) => void;
-  onSave: () => void;
-  onClose: () => void;
-};
+  open: boolean
+  call: Call | null
+  modalNote: string
+  onModalNoteChange: (value: string) => void
+  onSave: () => void
+  onClose: () => void
+}
 
 export function CallNotesDialog({
   open,
@@ -107,5 +107,5 @@ export function CallNotesDialog({
         </button>
       </DialogActions>
     </Dialog>
-  );
+  )
 }
